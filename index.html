@@ -193,40 +193,64 @@ function renderOrders(){
  if(!orders.length){host.innerHTML='<div class="kcard">No orders yet. Place a demo order from the menu to see it here.</div>';return;}
  orders.forEach(o=>{const card=document.createElement('article');card.className='kcard';const h=document.createElement('h3');h.textContent='Order '+o.id+' · Rs. '+o.total;const meta=document.createElement('div');meta.className='kmeta';meta.textContent=o.name+' · '+o.table+' · '+new Date(o.createdAt).toLocaleString();const ul=document.createElement('ul');ul.className='kitems';o.items.forEach(i=>{const li=document.createElement('li');li.textContent=i.qty+' × '+i.name+' — Rs. '+(i.qty*i.price);ul.append(li)});card.append(h,meta,ul);if(o.instructions){const note=document.createElement('div');note.textContent='Note: '+o.instructions;card.append(note)}const st=document.createElement('div');st.className='status';st.textContent='Status: '+o.status;card.append(st);host.append(card)});
 }
-function placeOrder(){
- if(!cart.size){alert('Please add an item first.');return}
- const name=document.getElementById('customerName').value.trim();
- const table=document.getElementById('tableNo').value.trim();
- if(!name||!table){alert('Please enter your name and table number or takeaway.');return}
-
- const items=Array.from(cart.values()).map(x=>({...x}));
- const total=items.reduce((s,x)=>s+x.price*x.qty,0);
- const order={
-  id:'PL-'+Date.now().toString().slice(-6),
-  name,table,
-  instructions:document.getElementById('instructions').value.trim(),
-  items,total,status:'New',
-  createdAt:new Date().toISOString()
- };
-
- const saved=JSON.parse(localStorage.getItem('pokhreli_demo_orders')||'[]');
- saved.push(order);
- localStorage.setItem('pokhreli_demo_orders',JSON.stringify(saved));
-
- const status=document.getElementById('sendStatus');
- status.style.display='block';
- status.textContent='Demo order saved on this phone! Order ID: '+order.id+'. Not sent to restaurant yet.';
-
- cart.clear();
- refreshCart();
- setTimeout(closeCart,2200);
+async function placeOrder(){
+  if(!cart.size){
+    alert('Please add an item first.');
+    return;
   }
-</script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js");
-  });
-}
-</script>
+
+  const name=document.getElementById('customerName').value.trim();
+  const table=document.getElementById('tableNo').value.trim();
+
+  if(!name || !table){
+    alert('Please enter your name and table number or takeaway.');
+    return;
+  }
+
+  const items=Array.from(cart.values()).map(x=>({
+    name:x.name,
+    price:x.price,
+    qty:x.qty
+  }));
+
+  const status=document.getElementById('sendStatus');
+  status.style.display='block';
+  status.textContent='Sending order...';
+
+  try{
+    const key='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind6enhmaGRydGNhbXh2YXpncGtvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1MjUwNDAsImV4cCI6MjExNDEwMTA0MH0.NV5OGE2Vlgf5L7Rjj-G30Q3m_VxoOuMhKfanKnEiLIU';
+
+    const response=await fetch(
+      'https://wzzxfhdrtcamxvazgpko.supabase.co/functions/v1/rapid-processor',
+      {
+        method:'POST',
+        headers:{
+          'Content-Type':'application/json',
+          'apikey':key,
+          'Authorization':'Bearer '+key
+        },
+        body:JSON.stringify({
+          customer_name:name,
+          table_number:table,
+          instructions:document.getElementById('instructions').value.trim(),
+          items
+        })
+      }
+    );
+
+    const result=await response.json();
+
+    if(!response.ok || !result.success){
+      throw new Error(result.error || 'Order failed');
+    }
+
+    status.textContent='Order sent! Order ID: '+result.order_id;
+    cart.clear();
+    refreshCart();
+    setTimeout(closeCart,2500);
+
+  }catch(error){
+    status.textContent='Order failed: '+error.message;
+  }
+}</script>
 </body></html>
