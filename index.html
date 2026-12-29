@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#241710">
+<title>Pokhreli Lumbini | Digital Menu</title>
+<style>
+:root{--bg:#170f0b;--panel:#261a13;--panel2:#302117;--gold:#e2ad36;--cream:#f7edda;--muted:#c4b39a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#3b2819 0,#170f0b 52%);color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{text-align:center;padding:34px 18px 24px;border-bottom:1px solid #5b4228}
+.logo{width:68px;height:68px;margin:0 auto 12px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:30px}
+.kicker{color:var(--gold);font-size:12px;letter-spacing:3px;text-transform:uppercase}
+h1{font-family:Georgia,serif;font-size:clamp(28px,7vw,44px);line-height:1.05;margin:9px 0 5px}
+.sub{color:var(--muted);font-size:14px}
+main{max-width:900px;margin:auto;padding:18px 14px 50px}
+.tools{position:sticky;top:0;z-index:3;background:#170f0bee;backdrop-filter:blur(10px);padding:10px 0}
+input{width:100%;border:1px solid #6b4b2b;background:#241810;color:var(--cream);border-radius:12px;padding:13px 15px;font-size:15px;outline:none}
+nav{display:flex;gap:8px;overflow:auto;padding:10px 0 4px;scrollbar-width:none}nav a{white-space:nowrap;text-decoration:none;color:var(--cream);border:1px solid #684a2b;border-radius:30px;padding:7px 12px;font-size:12px}nav a:hover{background:var(--gold);color:#21150d}
+section{margin:24px 0;scroll-margin-top:120px}.section-title{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--gold);font-family:Georgia,serif;font-size:24px}.section-title:after{content:"";height:1px;background:#75532e;flex:1}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:9px}
+.item{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;background:linear-gradient(135deg,var(--panel),#21160f);border:1px solid #49321f;border-radius:12px;padding:12px 13px}
+.name{font-weight:550}.detail{color:var(--muted);font-size:11px;margin-top:3px}.price{white-space:nowrap;color:var(--gold);font-weight:700}
+.note{color:var(--muted);font-size:12px;margin:10px 2px 0}
+.ownerlink{display:inline-block;margin-top:12px;color:var(--gold);font-size:12px;text-decoration:none;border:1px solid #75532e;padding:7px 12px;border-radius:20px}
+#kitchen{display:none;max-width:900px;margin:22px auto;padding:18px 14px 60px}
+.khead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.kcard{background:var(--panel);border:1px solid #75532e;border-radius:14px;padding:14px;margin:12px 0}
+.kcard h3{margin:0 0 8px;color:var(--gold)}.kmeta{font-size:12px;color:var(--muted)}
+.kitems{margin:10px 0;padding-left:18px}.status{color:#f4cf76;font-weight:700}
+footer{text-align:center;border-top:1px solid #5b4228;padding:24px 15px;color:var(--muted);font-size:12px}
+.hidden{display:none!important}
+
+.orderbar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:8;width:min(92%,520px);display:flex;align-items:center;justify-content:space-between;gap:12px;background:#e2ad36;color:#21150d;border-radius:16px;padding:12px 15px;box-shadow:0 8px 30px #0009}
+.orderbar button,.primary{border:0;border-radius:10px;background:#21150d;color:#f7edda;padding:11px 15px;font-weight:700;cursor:pointer}
+.add{border:1px solid #98713a;background:#3a2819;color:#f7edda;border-radius:9px;padding:7px 10px;cursor:pointer;white-space:nowrap}
+.item{align-items:center}.item .left{flex:1;min-width:0}
+.modalback{position:fixed;inset:0;background:#000b;z-index:10;display:none;align-items:flex-end;justify-content:center;padding:12px}
+.modal{background:#261a13;border:1px solid #75532e;border-radius:18px 18px 12px 12px;width:min(100%,560px);max-height:88vh;overflow:auto;padding:18px}
+.modal h2{color:var(--gold);font-family:Georgia,serif;margin:0 0 12px}
+.modal input,.modal textarea{margin:6px 0 12px}.cartrow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #49321f}
+.qty button{background:#49321f;color:#fff;border:0;border-radius:7px;padding:5px 9px;margin:0 3px}
+.secondary{background:transparent;color:var(--cream);border:1px solid #75532e;border-radius:10px;padding:10px 13px}
+.demo{font-size:11px;color:#d7c39f;background:#3a2819;padding:9px;border-radius:9px;margin:10px 0}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">♨</div>
+ <div class="kicker">Nepali Authentic</div>
+ <h1>Pokhreli Lumbini</h1>
+ <div style="font-weight:700;letter-spacing:2px;font-size:13px">TANDOORI BHOJANALAYA</div>
+ <p class="sub">A complete traditional Nepali meal served with love</p>
+<a class="ownerlink" href="#kitchen" onclick="showKitchen()">Restaurant order screen · Demo</a>
+</header>
+<main id="customerView">
+ <div class="tools"><input id="search" type="search" placeholder="Search food or menu item…"><nav id="nav"></nav></div>
+ <div id="menu"></div>
+</main>
+
+<div class="orderbar"><div><strong id="cartCount">0 items</strong><div id="cartTotal">Rs. 0</div></div><button onclick="openCart()">View cart · Order</button></div>
+<div class="modalback" id="cartModal" onclick="if(event.target===this)closeCart()"><div class="modal">
+<h2>Your order</h2><div id="cartItems"></div><div class="cartrow"><strong>Total</strong><strong id="modalTotal" style="color:var(--gold)">Rs. 0</strong></div>
+<h3 style="font-size:15px;color:var(--gold)">Customer details</h3>
+<label>Name</label><input id="customerName" placeholder="Your name">
+<label>Table number / takeaway</label><input id="tableNo" placeholder="e.g. Table 4 or Takeaway">
+<label>Special instructions (optional)</label><textarea id="instructions" rows="2" placeholder="Any request for the kitchen?"></textarea>
+<div class="demo">Email demo: orders will be sent to the restaurant Gmail. The first test order triggers a one-time email confirmation. This page must be hosted online; opening the downloaded HTML file directly will not send orders.</div>
+<div id="sendStatus" class="demo" style="display:none" role="status"></div>
+<button class="primary" id="placeOrderBtn" style="width:100%" onclick="placeOrder()">Place order</button>
+<button class="secondary" style="width:100%;margin-top:8px" onclick="closeCart()">Continue browsing</button>
+</div></div>
+<section id="kitchen">
+ <div class="khead"><div><div class="kicker">Restaurant panel</div><h2 style="margin:6px 0;color:var(--gold)">Incoming orders</h2><div class="kmeta">Local preview only. New customer orders are emailed to the restaurant Gmail.</div></div><button class="secondary" onclick="showMenu()">Back to menu</button></div>
+ <div id="ordersList"></div>
+</section>
+<footer>Thank you for dining with us · Pokhreli Lumbini Tandoori Bhojanalaya</footer>
+<script>
+const sections = [
+["Thakali Set Meals",[
+["Veg Thakali Meal","280","Basmati rice, veg dal, seasonal veg, saag, gundruk, achar, karela, aalu chips, ghee, curd and papad"],
+["Chicken Thakali Meal","400","Basmati rice, chicken curry, dal, saag, gundruk, achar, karela, aalu chips, ghee, curd and papad"],
+["Mutton Thakali Meal","550","Basmati rice, mutton curry, dal, saag, gundruk, achar, karela, aalu chips, ghee, curd and papad"],
+["Fish Thakali Meal","450","Basmati rice, fish curry, dal, saag, gundruk, achar, karela, aalu chips, ghee, curd and papad"]
+]],
+["Roti",[
+["Plain Roti","20"],["Butter Roti","30"],["Lachha Paratha","120"],["Aalu Paratha","70"],["Aalu Paratha Set","150","Achar, salad and curd"],["Garlic Paratha","130"],["Paneer Paratha","130"]
+]],
+["Naan",[
+["Plain Naan","50"],["Butter Naan","60"],["Aalu Naan","100"],["Veg Naan","120"],["Garlic Naan","160"],["Chicken Keema Naan","160"],["Cheese / Paneer Naan","180"],["Mixed Naan","200"]
+]],
+["Chicken Specials",[
+["Chicken Butter Masala","300"],["Chicken Kadhai Masala","350"],["Chicken Gravy","190"],["Chicken Chilli / Gravy","450"],["Chicken Tandoori (Full / Half)","800 / 450"],["Leg Piece","170"],["Chicken Chilly","450 / 400"],["Chicken Fry / Roast","380"],["Chicken Masala","250"]
+]],
+["Fish & Egg",[
+["Egg Kadai Masala","220"],["Egg Masala","220"],["Fish Curry","200"],["Fish Masala","250"],["Fish Fry","220"]
+]],
+["Mushroom",[
+["Mushroom Chilli / Gravy","380"],["Kadai Mushroom","300"],["Mushroom Butter Masala","290"]
+]],
+["Paneer",[
+["Paneer Butter Masala","300"],["Kadai Paneer Masala","380"],["Shahi Paneer Masala","300"],["Chilli Paneer Masala","350"],["Motor Paneer Masala","170"],["Palak Paneer Masala","180"],["Paneer Bhurji","380"],["Paneer Garlic Masala","380"],["Mushroom Paneer Masala","300"]
+]],
+["Veg Items",[
+["Mixed Veg","160"],["Aalu Dum","150"],["Motor Masala","150"],["Rajma Paneer Masala","180"],["Aalu Motor Masala","150"],["Daal Makhani","180"],["Daal Tadka","160"],["Daal Butter","150"],["Chana Masala","160"],["Special Aalu Fry","120"]
+]],
+["Plain / Curry Veg",[
+["Mixed Veg Curry","160"],["Daal Plain / Curry","80"],["Rajma Plain / Curry","90"],["Aalu Motor Jhol","60"],["Paneer Curry","150"],["Mushroom Curry","150"]
+]],
+["Veg Snacks",[
+["Bhatmas Sadeko","150"],["Peanut Sadeko","180"],["Chauchau Sadeko","90"],["Boil (Sweet Corn)","220"],["Green Peas Sadeko","200"],["Green Bhatmas Sadeko","180"],["Papad","30"],["Finger Chips","190"],["Aalu Chilly","160"],["Mushroom Chilly / Fry","280"],["Green Salad","120"],["Kaju Sadeko","250"]
+]],
+["Non-Veg Snacks",[
+["Tandoori Chilly (Full / Half)","800 / 450"],["Chicken Roast","380"],["Mutton Fry","400"],["Mutton Sekuwa","420"],["Fish Fry","250"],["Chicken Sadeko","280"],["Sausage (per piece)","50"],["Buff Sekuwa / Fry","320"],["Chicken Drumstick (Small)","100"],["Chicken Drumstick (Large)","150"],["Buff Sausage","40"],["Chicken Sausage","50"],["Buff Sekuwa","150"],["Chicken Sekuwa","180"]
+]],
+["Momo",[
+["Steam Momo — Veg","130"],["Steam Momo — Chicken","190"],["Steam Momo — Buff","190"],["Steam Momo — Paneer","250"],
+["Fry Momo — Veg","160"],["Fry Momo — Chicken","190"],["Fry Momo — Buff","190"],["Fry Momo — Paneer","280"],
+["C Momo — Veg","180"],["C Momo — Chicken","200"],["C Momo — Buff","200"],["C Momo — Paneer","300"],
+["Jhol Momo — Veg","180"],["Jhol Momo — Chicken","200"],["Jhol Momo — Buff","200"],["Jhol Momo — Paneer","300"]
+]],
+["Khana & Khaja Sets",[
+["Normal Khana","280"],["Normal Chicken Khana","370"],["Normal Mutton Khana","400"],
+["Veg Khaja Set","180"],["Chicken Khaja Set","220"],["Mutton Khaja Set","380"],["Macha (Fish) Khaja Set","300"]
+]],
+["Chowmein & Thukpa",[
+["Veg Chowmein","130 / 90"],["Egg Chowmein","170 / 100"],["Chicken Chowmein","180 / 120"],["Buff Chowmein","180 / 120"],["Mix Chowmein","380"],
+["Veg Thukpa","160"],["Chicken Thukpa","220"],["Egg Thukpa","200"],["Mutton Thukpa","380"],["Buff Thukpa","260"]
+]],
+["Fried Items & Rice",[
+["Veg Fry Rice","180"],["Chicken Fry Rice","280"],["Egg Fry Rice","250"],["Mixed Fry Rice","400"],["Buff Fry Rice","280"],["Jeera Rice","160"],["Motor Pulao","180"],["Chicken Biryani","380"],["Mutton Biryani","450"],["Veg Biryani","200"],["Paneer Biryani","450"],["Buff Biryani","380"],["Buff Syabale","60"],["Chicken Syabale","70"]
+]],
+["Snacks & Refreshments",[
+["Chana","50"],["Aalu","50"],["Boiled Egg","40"],["Samosa","40"],["Sel","50"],["Parautha","60"],["Tarkari","50"],["Chiya","40"],["Coffee","120"],["Omlet","50"],["Ice Cream","50 / 100 / 150"],["Wai Wai Sadeko","120"],["Aalu Chop","40"],["Aalu Stick","40"],["Water (1 Litre)","25"]
+]]
+];
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
+const nav=document.getElementById('nav'), menu=document.getElementById('menu');
+sections.forEach(([title,items])=>{
+ const id=slug(title); const a=document.createElement('a');a.href='#'+id;a.textContent=title;nav.append(a);
+ const sec=document.createElement('section');sec.id=id;sec.dataset.section=title;
+ const h=document.createElement('h2');h.className='section-title';h.textContent=title;sec.append(h);
+ const grid=document.createElement('div');grid.className='items';
+ items.forEach(([name,price,detail])=>{const card=document.createElement('article');card.className='item';card.dataset.search=(name+' '+title+' '+(detail||'')).toLowerCase();
+ const left=document.createElement('div');const n=document.createElement('div');n.className='name';n.textContent=name;left.append(n);
+ if(detail){const d=document.createElement('div');d.className='detail';d.textContent=detail;left.append(d)}
+ left.className='left';const right=document.createElement('div');right.style.display='grid';right.style.justifyItems='end';right.style.gap='7px';const p=document.createElement('div');p.className='price';p.textContent='Rs. '+price;const b=document.createElement('button');b.className='add';b.textContent='+ Add';b.addEventListener('click',()=>addItem(name,price));right.append(p,b);card.append(left,right);grid.append(card)});
+ sec.append(grid);menu.append(sec);
+});
+document.getElementById('search').addEventListener('input',e=>{
+ const q=e.target.value.toLowerCase().trim();
+ document.querySelectorAll('.item').forEach(el=>el.classList.toggle('hidden',!el.dataset.search.includes(q)));
+ document.querySelectorAll('section').forEach(sec=>sec.classList.toggle('hidden',!sec.querySelector('.item:not(.hidden)')));
+});
+</script>
+
+<script>
+const cart = new Map();
+function numericPrice(s){
+ const m=String(s).match(/\d+/); return m?Number(m[0]):0;
+}
+function addItem(name,priceText){
+ const price=numericPrice(priceText);
+ const old=cart.get(name)||{name,price,qty:0};
+ old.qty++;cart.set(name,old);refreshCart();
+}
+function refreshCart(){
+ let count=0,total=0;cart.forEach(x=>{count+=x.qty;total+=x.qty*x.price});
+ document.getElementById('cartCount').textContent=count+' item'+(count===1?'':'s');
+ document.getElementById('cartTotal').textContent='Rs. '+total;
+ document.getElementById('modalTotal').textContent='Rs. '+total;
+ const holder=document.getElementById('cartItems');holder.innerHTML='';
+ if(!count){holder.textContent='Your cart is empty.';return}
+ cart.forEach(x=>{
+  const row=document.createElement('div');row.className='cartrow';
+  const name=document.createElement('div');name.innerHTML='<strong></strong><div class="detail"></div>';name.querySelector('strong').textContent=x.name;name.querySelector('.detail').textContent='Rs. '+x.price+' each';
+  const controls=document.createElement('div');controls.className='qty';
+  const minus=document.createElement('button');minus.textContent='−';minus.onclick=()=>{x.qty--;if(x.qty<=0)cart.delete(x.name);refreshCart()};
+  const q=document.createElement('strong');q.textContent=x.qty;
+  const plus=document.createElement('button');plus.textContent='+';plus.onclick=()=>{x.qty++;refreshCart()};
+  controls.append(minus,q,plus);row.append(name,controls);holder.append(row);
+ });
+}
+function openCart(){refreshCart();document.getElementById('cartModal').style.display='flex'}
+function closeCart(){document.getElementById('cartModal').style.display='none'}
+function showKitchen(){document.getElementById('customerView').style.display='none';document.getElementById('kitchen').style.display='block';renderOrders();}
+function showMenu(){document.getElementById('kitchen').style.display='none';document.getElementById('customerView').style.display='block';}
+function renderOrders(){
+ const host=document.getElementById('ordersList');const orders=JSON.parse(localStorage.getItem('pokhreli_demo_orders')||'[]').slice().reverse();host.innerHTML='';
+ if(!orders.length){host.innerHTML='<div class="kcard">No orders yet. Place a demo order from the menu to see it here.</div>';return;}
+ orders.forEach(o=>{const card=document.createElement('article');card.className='kcard';const h=document.createElement('h3');h.textContent='Order '+o.id+' · Rs. '+o.total;const meta=document.createElement('div');meta.className='kmeta';meta.textContent=o.name+' · '+o.table+' · '+new Date(o.createdAt).toLocaleString();const ul=document.createElement('ul');ul.className='kitems';o.items.forEach(i=>{const li=document.createElement('li');li.textContent=i.qty+' × '+i.name+' — Rs. '+(i.qty*i.price);ul.append(li)});card.append(h,meta,ul);if(o.instructions){const note=document.createElement('div');note.textContent='Note: '+o.instructions;card.append(note)}const st=document.createElement('div');st.className='status';st.textContent='Status: '+o.status;card.append(st);host.append(card)});
+}
+async function placeOrder(){
+ if(!cart.size){alert('Please add an item first.');return}
+ const name=document.getElementById('customerName').value.trim();
+ const table=document.getElementById('tableNo').value.trim();
+ if(!name||!table){alert('Please enter your name and table number or takeaway.');return}
+ const items=Array.from(cart.values()).map(x=>({...x}));
+ const total=items.reduce((s,x)=>s+x.price*x.qty,0);
+ const order={id:'PL-'+Date.now().toString().slice(-6),name,table,instructions:document.getElementById('instructions').value,items,total,status:'New',createdAt:new Date().toISOString()};
+ const btn=document.getElementById('placeOrderBtn');
+ const status=document.getElementById('sendStatus');
+ btn.disabled=true;btn.textContent='Sending order…';
+ status.style.display='block';status.textContent='Sending your order to the restaurant…';
+ const orderText=[
+   'NEW RESTAURANT ORDER: '+order.id,
+   'Customer: '+order.name,
+   'Table / service: '+order.table,
+   'Time: '+new Date(order.createdAt).toLocaleString(),
+   '',
+   ...order.items.map(i=>i.qty+' x '+i.name+' — Rs. '+(i.qty*i.price)),
+   '',
+   'TOTAL: Rs. '+order.total,
+   'Instructions: '+(order.instructions||'None')
+ ].join('\\n');
+ try{
+   const response=await fetch('https://formsubmit.co/ajax/madhavbhattarai976@gmail.com',{
+     method:'POST',
+     headers:{'Content-Type':'application/json','Accept':'application/json'},
+     body:JSON.stringify({
+       _subject:'New food order '+order.id+' — Pokhreli Lumbini',
+       _template:'table',
+       order_id:order.id,
+       customer_name:order.name,
+       table_or_service:order.table,
+       order_details:orderText,
+       total:'Rs. '+order.total,
+       instructions:order.instructions||'None'
+     })
+   });
+   const result=await response.json();
+   if(!response.ok || result.success===false || result.success==='false'){
+     throw new Error(result.message||'Email service could not accept the order.');
+   }
+   const saved=JSON.parse(localStorage.getItem('pokhreli_demo_orders')||'[]');
+   saved.push(order);localStorage.setItem('pokhreli_demo_orders',JSON.stringify(saved));
+   status.textContent='Order sent! Please wait for the restaurant to confirm. Order ID: '+order.id;
+   cart.clear();refreshCart();
+   setTimeout(closeCart,1800);
+ }catch(err){
+   status.textContent='Order was not sent. Make sure the website is hosted online and try again. Details: '+err.message;
+ }finally{
+   btn.disabled=false;btn.textContent='Place order';
+ }
+}
+</script>
+
+</body></html>
