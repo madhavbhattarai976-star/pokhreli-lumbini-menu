@@ -54,5 +54,14 @@
       Open Staff Dashboard
     </a>
   </main>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("Staff app ready"))
+      .catch(error => console.error(error));
+  });
+}
+</script>
 </body>
 </html>
