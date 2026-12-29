@@ -159,6 +159,23 @@ document.getElementById('search').addEventListener('input',e=>{
 
 <script>
 const cart = new Map();
+
+// Automatic table detection from QR code
+const qrTable = new URLSearchParams(window.location.search).get('table');
+
+const tableInput = document.getElementById('tableNo');
+
+if (/^[1-8]$/.test(qrTable || '') && tableInput) {
+    tableInput.value = 'Table ' + qrTable;
+    tableInput.readOnly = true;
+    tableInput.placeholder = 'Table ' + qrTable;
+
+    const tableLabel = tableInput.previousElementSibling;
+
+    if (tableLabel && tableLabel.tagName === 'LABEL') {
+        tableLabel.textContent = 'Your table (detected from QR code)';
+    }
+}
 function numericPrice(s){
  const m=String(s).match(/\d+/); return m?Number(m[0]):0;
 }
