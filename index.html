@@ -252,7 +252,7 @@ async function placeOrder() {
         body: JSON.stringify({
           customer: name,
           table: table,
-          items: JSON.stringify({
+          items: {
             food: items,
             instructions: instructions
           }),
