@@ -1,0 +1,11 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="100" fill="#21150d"/>
+  <circle cx="256" cy="256" r="170" fill="#e2ad36"/>
+  <text x="256" y="285" text-anchor="middle"
+        font-size="115" font-weight="bold"
+        font-family="Arial" fill="#21150d">PL</text>
+  <text x="256" y="365" text-anchor="middle"
+        font-size="34" font-weight="bold"
+        font-family="Arial" fill="#21150d">STAFF</text>
+</svg>
