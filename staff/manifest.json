@@ -1,3 +1,4 @@
+
 {
   "name": "Pokhreli Lumbini Staff",
   "short_name": "PL Staff",
@@ -5,7 +6,14 @@
   "start_url": "/pokhreli-lumbini-menu/staff/",
   "scope": "/pokhreli-lumbini-menu/staff/",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#170f0b",
-  "theme_color": "#21150d"
+  "theme_color": "#21150d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
