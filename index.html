@@ -222,5 +222,11 @@ function placeOrder(){
  setTimeout(closeCart,2200);
   }
 </script>
-
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
+</script>
 </body></html>
