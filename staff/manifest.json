@@ -1,0 +1,11 @@
+{
+  "name": "Pokhreli Lumbini Staff",
+  "short_name": "PL Staff",
+  "description": "Restaurant staff and order management",
+  "start_url": "/pokhreli-lumbini-menu/staff/",
+  "scope": "/pokhreli-lumbini-menu/staff/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#170f0b",
+  "theme_color": "#21150d"
+}
